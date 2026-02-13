@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Projeto Shape - Planilha de Treino e Dieta">
+    <meta name="author" content="Lucas Gabriel Likes">
+    <title>Projeto Shape - Lucas Gabriel</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <img src="assets/images/profile-placeholder.svg" 
+                         alt="Lucas Gabriel" 
+                         class="header-profile-pic"
+                         id="headerProfileImage">
+                    <div class="header-info">
+                        <h1>💪 Projeto Shape</h1>
+                        <div class="subtitle">Lucas Gabriel • 2026</div>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+        <div class="container">
+            <!-- Overview Tab (Perfil + Visão Geral) -->
+            <div class="tab-content active" id="overview">
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-image-container">
+                            <img src="assets/images/profile-placeholder.svg" 
+                                 alt="Lucas Gabriel" 
+                                 class="profile-image"
+                                 id="profileImage">
+                            <label for="imageUpload" class="profile-upload-btn">
+                                📷
+                            </label>
+                            <input type="file" id="imageUpload" accept="image/*">
+                        </div>
+                        <h2 class="profile-name">Lucas Gabriel Likes</h2>
+                        <p class="profile-goal">💪 Projeto Shape 2026</p>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">5x</div>
+                                <div class="profile-stat-label">Treinos/Sem</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">1x</div>
+                                <div class="profile-stat-label">Cardio/Sem</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3 style="margin-bottom: 16px; font-size: 1.2rem; color: var(--primary);">📋 Informações</h3>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">🎯</div>
+                            <div class="info-content">
+                                <div class="info-label">Objetivo</div>
+                                <div class="info-value">Recomposição Corporal</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📅</div>
+                            <div class="info-content">
+                                <div class="info-label">Período</div>
+                                <div class="info-value">Fevereiro 2026</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">💊</div>
+                            <div class="info-content">
+                                <div class="info-label">Suplementação</div>
+                                <div class="info-value">Creatina 5g + Vit D3</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">⚡</div>
+                            <div class="info-content">
+                                <div class="info-label">Foco</div>
+                                <div class="info-value">Hipertrofia + Definição</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora IMC -->
+                <div class="bmi-calculator">
+                    <h3 style="margin-bottom: 16px; font-size: 1.2rem; color: var(--primary);">📊 Calculadora de IMC</h3>
+                    <div class="bmi-inputs">
+                        <div class="input-group">
+                            <label for="weight">Peso (kg)</label>
+                            <input type="number" id="weight" placeholder="Ex: 75" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Altura (cm)</label>
+                            <input type="number" id="height" placeholder="Ex: 175" step="1" inputmode="numeric">
+                        </div>
+                        <button class="calc-btn" onclick="calculateBMI()">Calcular IMC</button>
+                    </div>
+                    <div class="bmi-result" id="bmiResult">
+                        <div class="bmi-value" id="bmiValue">0.0</div>
+                        <div class="bmi-category" id="bmiCategory"></div>
+                        <div class="bmi-description" id="bmiDescription"></div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">📅 Programação Semanal</h2>
+                <div class="weekly-schedule">
+                    <div class="schedule-day" data-day="monday">
+                        <div class="schedule-day-name">Segunda</div>
+                        <div class="schedule-day-workout">🦵 Quadríceps</div>
+                    </div>
+                    <div class="schedule-day" data-day="tuesday">
+                        <div class="schedule-day-name">Terça</div>
+                        <div class="schedule-day-workout">💪 Peito + Tríceps</div>
+                    </div>
+                    <div class="schedule-day" data-day="wednesday">
+                        <div class="schedule-day-name">Quarta</div>
+                        <div class="schedule-day-workout">🏋️ Costas + Ombro</div>
+                    </div>
+                    <div class="schedule-day" data-day="thursday">
+                        <div class="schedule-day-name">Quinta</div>
+                        <div class="schedule-day-workout">💪 Bíceps + Core</div>
+                    </div>
+                    <div class="schedule-day" data-day="friday">
+                        <div class="schedule-day-name">Sexta</div>
+                        <div class="schedule-day-workout">🦵 Posterior</div>
+                    </div>
+                    <div class="schedule-day" data-day="saturday">
+                        <div class="schedule-day-name">Sábado</div>
+                        <div class="schedule-day-workout">🏃 Corrida</div>
+                    </div>
+                    <div class="schedule-day" data-day="sunday">
+                        <div class="schedule-day-name">Domingo</div>
+                        <div class="schedule-day-workout">😴 Descanso</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h2 class="card-title">Metas e Estratégias</h2>
+                    </div>
+                    <ul class="exercise-list">
+                        <li class="exercise-item">
+                            <span class="exercise-name">Consistência</span>
+                            <span class="exercise-reps">5x/semana</span>
+                        </li>
+                        <li class="exercise-item">
+                            <span class="exercise-name">Cardio</span>
+                            <span class="exercise-reps">Sábados</span>
+                        </li>
+                        <li class="exercise-item">
+                            <span class="exercise-name">Alimentação</span>
+                            <span class="exercise-reps">Marmitas</span>
+                        </li>
+                        <li class="exercise-item">
+                            <span class="exercise-name">Suplementos</span>
+                            <span class="exercise-reps">Diário</span>
+                        </li>
+                        <li class="exercise-item">
+                            <span class="exercise-name">Descanso</span>
+                            <span class="exercise-reps">Domingos</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Workout Tab -->
+            <div class="tab-content" id="workout">
+                <h2 class="section-title">🏋️ Treinos Completos</h2>
+                <p class="section-subtitle">Toque no treino para expandir/recolher. Use o botão para ver vídeos tutoriais.</p>
+
+                <!-- Os treinos serão carregados via JavaScript -->
+                <div id="workouts-container"></div>
+            </div>
+
+            <!-- Diet Tab -->
+            <div class="tab-content" id="diet">
+                <h2 class="section-title">🍽️ Dieta Base</h2>
+
+                <div class="meal-grid">
+                    <div class="meal-card">
+                        <h3 class="meal-title">☀️ Café da Manhã</h3>
+                        <div class="meal-time">⏰ Sugerido: 7:00 - 8:00</div>
+                        <ul class="food-list">
+                            <li class="food-item">3 ovos</li>
+                            <li class="food-item">2 fatias pão integral</li>
+                            <li class="food-item">1 banana</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-card">
+                        <h3 class="meal-title">🍱 Almoço</h3>
+                        <div class="meal-time">⏰ Sugerido: 12:00 - 13:00</div>
+                        <ul class="food-list">
+                            <li class="food-item">150g arroz</li>
+                            <li class="food-item">100g feijão</li>
+                            <li class="food-item">150g frango ou 130g carne</li>
+                            <li class="food-item">Legumes à vontade</li>
+                            <li class="food-item">5g azeite</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-card">
+                        <h3 class="meal-title">🏋️ Pré-Treino</h3>
+                        <div class="meal-time">⏰ Sugerido: 1h antes</div>
+                        <ul class="food-list">
+                            <li class="food-item">40g aveia</li>
+                            <li class="food-item">2 ovos ou 100g frango</li>
+                            <li class="food-item">10g pasta amendoim</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-card">
+                        <h3 class="meal-title">🌙 Janta</h3>
+                        <div class="meal-time">⏰ Sugerido: 19:00 - 20:00</div>
+                        <ul class="food-list">
+                            <li class="food-item">150g arroz</li>
+                            <li class="food-item">100g feijão</li>
+                            <li class="food-item">150g frango ou 130g carne</li>
+                            <li class="food-item">Legumes à vontade</li>
+                            <li class="food-item">5g azeite</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 16px;">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Alimentos para Testosterona</h3>
+                    </div>
+                    <ul class="food-list">
+                        <li class="food-item">Carne vermelha</li>
+                        <li class="food-item">Ovos inteiros</li>
+                        <li class="food-item">Sardinha</li>
+                        <li class="food-item">Azeite de oliva</li>
+                        <li class="food-item">Abacate</li>
+                        <li class="food-item">Castanha do Pará</li>
+                        <li class="food-item">Espinafre</li>
+                        <li class="food-item">Brócolis</li>
+                        <li class="food-item">Exposição solar diária</li>
+                        <li class="food-item">Sono de qualidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Supplements Tab -->
+            <div class="tab-content" id="supplements">
+                <h2 class="section-title">💊 Suplementação</h2>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💊</div>
+                        <h3 class="card-title">Suplementos Diários</h3>
+                    </div>
+                    <ul class="exercise-list">
+                        <li class="exercise-item">
+                            <span class="exercise-name">Creatina</span>
+                            <span class="exercise-reps">5g/dia</span>
+                        </li>
+                        <li class="exercise-item">
+                            <span class="exercise-name">Vitamina D3</span>
+                            <span class="exercise-reps">2000 UI/dia</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Dica:</strong> Tome a creatina em qualquer horário. A vitamina D3 é melhor absorvida com gordura.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-tab active" data-tab="overview">
+            <span class="nav-tab-icon">📊</span>
+            <span>Visão Geral</span>
+        </button>
+        <button class="nav-tab" data-tab="workout">
+            <span class="nav-tab-icon">🏋️</span>
+            <span>Treinos</span>
+        </button>
+        <button class="nav-tab" data-tab="diet">
+            <span class="nav-tab-icon">🍽️</span>
+            <span>Dieta</span>
+        </button>
+        <button class="nav-tab" data-tab="supplements">
+            <span class="nav-tab-icon">💊</span>
+            <span>Suplem.</span>
+        </button>
+    </nav>
+
+    <script src="assets/js/workouts.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
